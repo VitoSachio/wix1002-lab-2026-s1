@@ -143,9 +143,9 @@ public class Q5 {
                     won = true;
                     break;
                 }
-            } while (roll == 6);        // dapat 6 -> lempar lagi
+            } while (roll == 6);       
 
-            if (!won) player = 1 - player;   // ganti giliran
+            if (!won) player = 1 - player;   
         }
 
         System.out.println("Player " + (player + 1) + " wins!");
@@ -155,4 +155,93 @@ public class Q5 {
 ## Q6
 
 ```java
+import java.util.Random;
 
+public class Q6 {
+    public static void main(String[] args) {
+        Random rand = new Random();
+        int num = rand.nextInt(Integer.MAX_VALUE);   
+
+        int temp = num;
+        int digits = 0;
+        do {
+            digits++;
+            temp /= 10;
+        } while (temp > 0);      
+
+        System.out.println("Number: " + num);
+        System.out.println("Number of digits: " + digits);
+    }
+}
+```
+## Q7
+```java
+import java.util.Scanner;
+
+public class Q7 {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        System.out.print("Enter principal amount: ");
+        double p = input.nextDouble();
+        System.out.print("Enter interest in %: ");
+        double i = input.nextDouble();
+        System.out.print("Enter total number of month(s): ");
+        int N = input.nextInt();
+
+        double r = i / (12 * 100);                       
+        double m = (p * r) / (1 - Math.pow(1 + r, -N)); 
+
+        System.out.printf("%-8s%-18s%-14s%-12s%-16s%s%n",
+                "Month", "Monthly Payment", "Principal", "Interest",
+                "Unpaid Balance", "Total Interest");
+
+        double totalInterest = 0;
+        for (int n = 1; n <= N; n++) {
+            double c = m * Math.pow(1 + r, -(1 + N - n));   
+            double interest = m - c;                         
+            double balance = interest / r - c;               
+            totalInterest += interest;
+
+            if (n == N) balance = 0;   
+
+
+            System.out.printf("%-8d%-18.2f%-14.2f%-12.2f%-16.2f%.2f%n",
+                    n, m, c, interest, balance, totalInterest);
+        }
+    }
+}
+```
+
+## Q8
+```java
+import java.util.Random;
+
+public class Q8 {
+    public static boolean isPrime(int x) {
+        if (x < 2) return false;
+        for (int i = 2; i * i <= x; i++) {
+            if (x % i == 0) return false;
+        }
+        return true;
+    }
+
+    public static void main(String[] args) {
+        Random rand = new Random();
+        int n = rand.nextInt(101);    // 0 - 100
+        System.out.println("n = " + n);
+        System.out.println("The first " + n + " prime numbers:");
+
+        int count = 0;
+        int num = 2;
+        while (count < n) {
+            if (isPrime(num)) {
+                System.out.print(num + " ");
+                count++;
+            }
+            num++;
+        }
+        System.out.println();
+    }
+}
+```    
+```java
