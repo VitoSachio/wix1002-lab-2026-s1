@@ -107,7 +107,6 @@ public class Q4 {
         boolean leap = (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
         int[] days = {31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
 
-        // hari pertama bulan Mei (index 4) dan Agustus (index 7)
         int offset = 0;
         for (int m = 0; m < 4; m++) offset += days[m];
         int mayStart = (firstDay + offset) % 7;
@@ -244,4 +243,3 @@ public class Q8 {
     }
 }
 ```    
-```java
