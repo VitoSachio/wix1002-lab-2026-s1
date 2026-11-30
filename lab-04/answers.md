@@ -33,7 +33,7 @@ public class Q2 {
         int total = 0;
         int term = 0;
         for (int i = 1; i <= n; i++) {
-            term += i;        // 1, 1+2, 1+2+3, ...
+            term += i;       
             total += term;
         }
         System.out.println("Sum of the series: " + total);
@@ -226,7 +226,7 @@ public class Q8 {
 
     public static void main(String[] args) {
         Random rand = new Random();
-        int n = rand.nextInt(101);    // 0 - 100
+        int n = rand.nextInt(101);   
         System.out.println("n = " + n);
         System.out.println("The first " + n + " prime numbers:");
 
